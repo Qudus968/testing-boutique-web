@@ -1,0 +1,347 @@
+/* ===========================================================
+   BASE
+=========================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+  background: #fdf6f9;
+  color: #222;
+  line-height: 1.6;
+  font-size: clamp(14px, 1.2vw, 18px);
+}
+
+/* Container */
+.container {
+  width: min(1100px, 92%);
+  margin: auto;
+}
+
+/* ===========================================================
+   HEADER (STICKY)
+=========================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 50;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.logo {
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  font-weight: 700;
+  text-decoration: none;
+  color: #ff4a7c;
+}
+
+/* NAVIGATION */
+.main-nav {
+  display: flex;
+  gap: 1rem;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: #555;
+  font-size: clamp(0.85rem, 1vw, 1rem);
+  transition: color 0.3s ease;
+}
+
+.main-nav a:hover {
+  color: #ff4a7c;
+}
+
+.menu-btn {
+  display: none;
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* ===========================================================
+   LAYOUT TOGGLE (GRID ↔ LIST)
+=========================================================== */
+.layout-toggle {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.layout-toggle input {
+  display: none;
+}
+
+.layout-toggle label {
+  padding: 5px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: clamp(0.75rem, 0.9vw, 0.95rem);
+  transition: all 0.3s ease;
+}
+
+#grid:checked + label,
+#list:checked + label {
+  background: #ff4a7c;
+  color: #fff;
+  border-color: #ff4a7c;
+}
+
+/* ===========================================================
+   SECTIONS
+=========================================================== */
+.section {
+  min-height: 100vh;
+  padding: 4rem 0;
+}
+
+.fade {
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+/* ===========================================================
+   HERO SECTION
+=========================================================== */
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.hero-img {
+  width: 100%;
+  height: clamp(250px, 35vw, 400px);
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+
+.hero-text h1 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  color: #ff4a7c;
+  margin-bottom: 1rem;
+}
+
+.hero-text p {
+  font-size: clamp(1rem, 1.2vw, 1.2rem);
+  margin-bottom: 1rem;
+  color: #555;
+}
+
+/* CTA BUTTON */
+.cta {
+  display: inline-block;
+  background: linear-gradient(135deg, #ff4a7c, #ff85a2);
+  color: #fff;
+  padding: 0.7rem 1.3rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(255,74,124,0.4);
+}
+
+/* ===========================================================
+   LOOKBOOK / GALLERY (RADIO IMAGE TOGGLE)
+=========================================================== */
+.image-toggle input { display: none; }
+
+.image-toggle .main-image {
+  position: relative;
+  width: 100%;
+  height: clamp(250px, 40vw, 400px);
+  margin-bottom: 1rem;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.image-toggle .main-image img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+#img1:checked ~ .main-image img:nth-child(1),
+#img2:checked ~ .main-image img:nth-child(2),
+#img3:checked ~ .main-image img:nth-child(3),
+#img4:checked ~ .main-image img:nth-child(4),
+#img5:checked ~ .main-image img:nth-child(5) {
+  opacity: 1;
+}
+
+.image-toggle .thumbnails {
+  display: flex;
+  gap: 0.7rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.image-toggle .thumbnails label {
+  cursor: pointer;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.image-toggle .thumbnails label img {
+  width: clamp(50px, 8vw, 80px);
+  height: clamp(40px, 6vw, 60px);
+  object-fit: cover;
+  border-radius: 6px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.image-toggle .thumbnails label:hover img {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.image-toggle .thumb-desc {
+  font-size: clamp(0.6rem, 0.9vw, 0.85rem);
+  color: #666;
+  font-style: italic;
+  text-align: center;
+  margin-top: 4px;
+  max-width: 100px;
+  transition: color 0.3s ease;
+}
+
+.image-toggle .thumbnails label:hover .thumb-desc {
+  color: #ff4a7c;
+}
+
+#img1:checked ~ .thumbnails label[for="img1"],
+#img2:checked ~ .thumbnails label[for="img2"],
+#img3:checked ~ .thumbnails label[for="img3"],
+#img4:checked ~ .thumbnails label[for="img4"],
+#img5:checked ~ .thumbnails label[for="img5"] {
+  border-color: #ff4a7c;
+}
+
+/* ===========================================================
+   PRODUCTS
+=========================================================== */
+.product-list {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1rem;
+  width: clamp(220px, 25%, 280px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+.product-card img {
+  width: 100%;
+  height: clamp(150px, 25vw, 180px);
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.product-info { margin-top: 0.5rem; color: #555; }
+
+#list:checked ~ main .products .product-list { flex-direction: column; }
+#list:checked ~ main .products .product-card { width: 100%; display: flex; gap: 1rem; align-items: center; }
+#list:checked ~ main .products .product-card img { width: 200px; height: 180px; flex-shrink: 0; }
+#list:checked ~ main .products .product-info { margin-top: 0; }
+
+/* ===========================================================
+   TESTIMONIALS
+=========================================================== */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.testimonial-card {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+}
+
+.testimonial-card:hover { transform: translateY(-2px); }
+
+.testimonial-card p { font-style: italic; margin-bottom: 0.5rem; color: #555; }
+.testimonial-card h4 { text-align: right; font-weight: bold; color: #ff4a7c; }
+
+/* ===========================================================
+   CONTACT
+=========================================================== */
+.contact-form { display: flex; flex-direction: column; gap: 0.9rem; max-width: 450px; }
+
+.contact-form input,
+.contact-form textarea {
+  padding: 0.7rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+/* ===========================================================
+   FOOTER
+=========================================================== */
+.site-footer {
+  text-align: center;
+  padding: 1.5rem 0;
+  color: #555;
+  background: #fff;
+}
+
+/* ===========================================================
+   RESPONSIVE
+=========================================================== */
+@media (max-width:780px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .main-nav { display: none; }
+  .menu-btn { display: block; }
+  .image-toggle .thumbnails label img { width: clamp(40px, 12vw, 60px); height: clamp(30px, 8vw, 50px); }
+  .hero-text h1 { font-size: clamp(1.5rem, 6vw, 2rem); }
+  .hero-text p { font-size: clamp(0.9rem, 2.5vw, 1.1rem); }
+}
